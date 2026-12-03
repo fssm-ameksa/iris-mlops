@@ -9,7 +9,7 @@ from sklearn.metrics import accuracy_score, confusion_matrix
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
 
-MAX_DEPTH = 1
+MAX_DEPTH = 3
 SORTIE = Path(os.getenv("MODEL_DIR", "model"))
 
 
