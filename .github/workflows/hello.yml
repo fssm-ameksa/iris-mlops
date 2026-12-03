@@ -1,0 +1,20 @@
+# Premier workflow : vérifier que GitHub Actions fonctionne sur le dépôt
+name: Hello
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:          # bouton « Run workflow » / gh workflow run
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Dire bonjour
+        run: echo "Hello, world!"
+      - name: Explorer le runner
+        run: |
+          pwd
+          ls
+          python3 --version
