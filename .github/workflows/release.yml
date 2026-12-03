@@ -1,0 +1,31 @@
+# Publication d'une release : le modèle entraîné est archivé et joint à la release
+name: Release du modèle
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write             # nécessaire pour joindre un fichier à la release
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python train.py
+      - name: Archiver le modèle
+        run: zip -r iris-model-${{ github.ref_name }}.zip model/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: iris-model-${{ github.ref_name }}
+          path: iris-model-${{ github.ref_name }}.zip
+      - name: Joindre l'archive à la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload ${{ github.ref_name }} iris-model-${{ github.ref_name }}.zip
