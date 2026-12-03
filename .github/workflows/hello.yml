@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Dire bonjour
+        uses: actions/checkout@v6
         run: echo "Hello, world!"
       - name: Explorer le runner
         run: |
