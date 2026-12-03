@@ -1,0 +1,13 @@
+# Environnement Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Produits de l'entraînement et du rapport : générés par la CI, jamais versionnés
+model/
+site/
+*.zip
+
+# Secrets locaux
+.env
